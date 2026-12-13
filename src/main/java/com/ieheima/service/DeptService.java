@@ -13,5 +13,14 @@ public interface DeptService {
     /*
      * 删除部门数据
      * */
-    void delete(int id);
+    void deleteBydeptId(int id);
+
+    /*
+     * 添加部门数据
+     * */
+    void insertDeptId(Dept dept);
+    /*
+     * 查询部门数据
+     * */
+    Dept getById(int deptid);
 }

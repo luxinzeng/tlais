@@ -18,5 +18,11 @@ public interface DeptMapper {
     List<Dept> findAll();
 
     @Delete("delete from dept where id = #{id}")
-    void delete(int id);
+    void deleteBydeptId(int id);
+
+    @Insert("insert into dept(name, create_time, update_time) values(#{name},#{createTime},#{updateTime})")
+    void insertDeptId(Dept dept);
+
+    @Select("SELECT id,name,create_time,update_time FROM dept where id = #{deptid}")
+    Dept getById(int deptid);
 }

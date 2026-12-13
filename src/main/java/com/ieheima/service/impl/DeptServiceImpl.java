@@ -6,6 +6,7 @@ import com.ieheima.service.DeptService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -26,7 +27,22 @@ public class DeptServiceImpl implements DeptService {
      *删除部门数据
      * */
     @Override
-    public void delete(int id) {
-        deptMapper.delete(id);
+    public void deleteBydeptId(int id) {
+        deptMapper.deleteBydeptId(id);
+    }
+    /*
+     *添加部门数据
+     * */
+    @Override
+    public void insertDeptId(Dept dept) {
+        //补全基础属性
+        dept.setCreateTime(LocalDateTime.now());
+        dept.setUpdateTime(LocalDateTime.now());
+        deptMapper.insertDeptId(dept);
+    }
+
+    @Override
+    public Dept getById(int deptid) {
+        return deptMapper.getById(deptid);
     }
 }

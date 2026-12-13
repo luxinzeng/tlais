@@ -23,9 +23,23 @@ public class DeptController {
     }
 
     @DeleteMapping("/depts")
-    public Result delete(@RequestParam("id") Integer deptId){
+    public Result deleteBydeptId(@RequestParam("id") Integer deptId){
         System.out.println("删除部门数据"+ deptId);
-        deptService.delete(deptId);
+        deptService.deleteBydeptId(deptId);
         return Result.success();
+    }
+
+    @PostMapping("/depts")
+    public Result insertDept(@RequestBody Dept dept){
+        System.out.println("添加部门数据"+ dept);
+        deptService.insertDeptId(dept);
+        return Result.success();
+    }
+
+    @GetMapping("/depts/{id}")
+    public Result getInfo(@PathVariable("id") Integer deptid){
+        System.out.println("查询部门数据"+ deptid);
+        Dept dept = deptService.getById(deptid);
+        return Result.success(dept);
     }
 }
