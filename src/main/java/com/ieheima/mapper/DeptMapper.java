@@ -25,4 +25,7 @@ public interface DeptMapper {
 
     @Select("SELECT id,name,create_time,update_time FROM dept where id = #{deptid}")
     Dept getById(int deptid);
+
+    @Update("update dept set name = #{name},update_time = #{updateTime} where id = #{id}")
+    void updateById(Dept dept);
 }

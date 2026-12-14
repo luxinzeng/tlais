@@ -23,4 +23,9 @@ public interface DeptService {
      * 查询部门数据
      * */
     Dept getById(int deptid);
+
+    /*
+     * 修改部门数据
+     * */
+    void updateById(Dept dept);
 }

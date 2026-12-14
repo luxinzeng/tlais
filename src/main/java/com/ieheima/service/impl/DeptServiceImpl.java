@@ -41,8 +41,20 @@ public class DeptServiceImpl implements DeptService {
         deptMapper.insertDeptId(dept);
     }
 
+    /*
+     *查询单条部门数据
+     * */
     @Override
     public Dept getById(int deptid) {
         return deptMapper.getById(deptid);
+    }
+
+    /*
+     *修改单条部门数据
+     * */
+    @Override
+    public void updateById(Dept dept) {
+        dept.setUpdateTime(LocalDateTime.now());
+        deptMapper.updateById(dept);
     }
 }

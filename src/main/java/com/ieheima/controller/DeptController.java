@@ -29,6 +29,7 @@ public class DeptController {
         return Result.success();
     }
 
+    //我在这个方法上的路径注解上出了错误
     @PostMapping("/depts")
     public Result insertDept(@RequestBody Dept dept){
         System.out.println("添加部门数据"+ dept);
@@ -36,10 +37,19 @@ public class DeptController {
         return Result.success();
     }
 
+    //我在这个方法上的路径注解上出了错误
     @GetMapping("/depts/{id}")
-    public Result getInfo(@PathVariable("id") Integer deptid){
-        System.out.println("查询部门数据"+ deptid);
-        Dept dept = deptService.getById(deptid);
+    public Result getInfo(@PathVariable("id") Integer deptId){
+        System.out.println("查询部门数据"+ deptId);
+        Dept dept = deptService.getById(deptId);
         return Result.success(dept);
+    }
+
+    //我在这个方法上的路径注解上出了错误
+    @PutMapping("/depts")
+    public Result updateDept(@RequestBody Dept dept){
+        System.out.println("修改部门数据"+ dept);
+        deptService.updateById(dept);
+        return Result.success();
     }
 }
