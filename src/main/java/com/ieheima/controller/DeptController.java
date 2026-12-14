@@ -7,7 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+@RequestMapping("/depts")
 @RestController
 public class DeptController {
 
@@ -15,14 +15,14 @@ public class DeptController {
     private DeptService deptService;
 
 //    @RequestMapping(value = "/depts",method = RequestMethod.GET)
-    @GetMapping("/depts")
+    @GetMapping()
     public Result list(){
         System.out.println("查询全部部门数据");
         List<Dept> deptList = deptService.findAll();
         return Result.success(deptList);
     }
 
-    @DeleteMapping("/depts")
+    @DeleteMapping()
     public Result deleteBydeptId(@RequestParam("id") Integer deptId){
         System.out.println("删除部门数据"+ deptId);
         deptService.deleteBydeptId(deptId);
@@ -30,7 +30,7 @@ public class DeptController {
     }
 
     //我在这个方法上的路径注解上出了错误
-    @PostMapping("/depts")
+    @PostMapping()
     public Result insertDept(@RequestBody Dept dept){
         System.out.println("添加部门数据"+ dept);
         deptService.insertDeptId(dept);
@@ -38,7 +38,7 @@ public class DeptController {
     }
 
     //我在这个方法上的路径注解上出了错误
-    @GetMapping("/depts/{id}")
+    @GetMapping("/{id}")
     public Result getInfo(@PathVariable("id") Integer deptId){
         System.out.println("查询部门数据"+ deptId);
         Dept dept = deptService.getById(deptId);
@@ -46,7 +46,7 @@ public class DeptController {
     }
 
     //我在这个方法上的路径注解上出了错误
-    @PutMapping("/depts")
+    @PutMapping()
     public Result updateDept(@RequestBody Dept dept){
         System.out.println("修改部门数据"+ dept);
         deptService.updateById(dept);
