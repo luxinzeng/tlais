@@ -36,4 +36,8 @@ public interface EmpMapper {
 //    @Select("SELECT e.* ,d.name deptName FROM emp e left join dept d on e.dept_id = d.id " +
 //            "order by e.update_time desc, e.id desc")
     List<Emp> list(EmpQueryParam empQueryParam);
+
+    void insertEmp(Emp emp);
+
+
 }

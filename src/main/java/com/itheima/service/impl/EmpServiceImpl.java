@@ -2,21 +2,29 @@ package com.itheima.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.itheima.mapper.EmpExprMapper;
 import com.itheima.mapper.EmpMapper;
 import com.itheima.pojo.Emp;
+import com.itheima.pojo.EmpExpr;
 import com.itheima.pojo.EmpQueryParam;
 import com.itheima.pojo.PageResult;
 import com.itheima.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
 
 @Service
 public class EmpServiceImpl implements EmpService {
     @Autowired
     EmpMapper empMapper;
+
+    @Autowired
+    EmpExprMapper empExprMapper;
     /*
     * 查询员工列表
     * */
@@ -47,6 +55,29 @@ public class EmpServiceImpl implements EmpService {
 //    }
 
     /**
+     * 添加员工
+     *
+     * @param emp 员工实体类
+     */
+    @Override
+    public void insertEmp(Emp emp) {
+        //在员工数据库添加数据
+        emp.setCreateTime(LocalDateTime.now());
+        emp.setUpdateTime(LocalDateTime.now());
+        empMapper.insertEmp(emp);
+        //在员工经历库中添加数据
+        List<EmpExpr> empExpr = emp.getExprList();
+        //检查经历是否为空
+        if(!CollectionUtils.isEmpty(empExpr)){
+            //遍历集合
+            empExpr.forEach(empExpr1 -> {
+                empExpr1.setEmpId(emp.getId());
+            });
+            empExprMapper.insertExprBatch(emp);
+        }
+    }
+
+    /**
      * 分页查询
      * @param empQueryParam 为分页查询员工数据实体类
      * @return
@@ -65,5 +96,7 @@ public class EmpServiceImpl implements EmpService {
         //解析结果并封装
         Page<Emp> p = (Page<Emp>) empList;
         return new PageResult<>(p.getTotal(),empList);
+
+
     }
 }

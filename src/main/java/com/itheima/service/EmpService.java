@@ -16,4 +16,10 @@ public interface EmpService {
      * @return
      */
     PageResult<Emp> page(EmpQueryParam empQueryParam);
+
+    /**
+     * 添加员工
+     * @param emp 员工实体类
+     */
+    void insertEmp(Emp emp);
 }

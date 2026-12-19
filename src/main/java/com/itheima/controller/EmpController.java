@@ -51,8 +51,8 @@ public class EmpController {
 
     @PostMapping()
     public Result insertEmp(@RequestBody Emp Emp){
-        log.info("插入员工数据:{}", Emp);
-        //empService.insertEmptId(Emp);
+        log.info("添加员工数据:{}", Emp);
+        empService.insertEmp(Emp);
         return Result.success();
     }
 
