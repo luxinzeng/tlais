@@ -1,8 +1,8 @@
-package com.ieheima.service.impl;
+package com.itheima.service.impl;
 
-import com.ieheima.mapper.DeptMapper;
-import com.ieheima.pojo.Dept;
-import com.ieheima.service.DeptService;
+import com.itheima.mapper.DeptMapper;
+import com.itheima.pojo.Dept;
+import com.itheima.service.DeptService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

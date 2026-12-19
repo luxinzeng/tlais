@@ -1,4 +1,4 @@
-package com.ieheima.mapper;
+package com.itheima.mapper;
 
 import org.apache.ibatis.annotations.Mapper;
 /*

@@ -1,6 +1,6 @@
-package com.ieheima.service;
+package com.itheima.service;
 
-import com.ieheima.pojo.Dept;
+import com.itheima.pojo.Dept;
 
 import java.util.List;
 

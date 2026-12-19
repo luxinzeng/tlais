@@ -1,15 +1,13 @@
-package com.ieheima.controller;
+package com.itheima.controller;
 
-import com.ieheima.pojo.Dept;
-import com.ieheima.pojo.Result;
-import com.ieheima.service.DeptService;
+import com.itheima.pojo.Dept;
+import com.itheima.pojo.Result;
+import com.itheima.service.DeptService;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.logging.Logger;
 
 @Slf4j
 @RequestMapping("/depts")

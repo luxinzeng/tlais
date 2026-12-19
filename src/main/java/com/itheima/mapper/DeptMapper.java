@@ -1,6 +1,6 @@
-package com.ieheima.mapper;
+package com.itheima.mapper;
 
-import com.ieheima.pojo.Dept;
+import com.itheima.pojo.Dept;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;

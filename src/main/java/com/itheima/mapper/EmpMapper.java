@@ -1,10 +1,11 @@
-package com.ieheima.mapper;
+package com.itheima.mapper;
 
-import com.ieheima.pojo.Emp;
+import com.itheima.pojo.Emp;
+import com.itheima.pojo.EmpQueryParam;
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
-import org.springframework.stereotype.Service;
+import org.apache.ibatis.annotations.Param;
 
+import java.time.LocalDate;
 import java.util.List;
 
 /*
@@ -30,9 +31,9 @@ public interface EmpMapper {
 //    public List<Emp> list(Integer start, Integer pageSize);
 
     /*
-     * 分页查询
+     * 条件分页查询查询
      * */
-    @Select("SELECT e.* ,d.name deptName FROM emp e left join dept d on e.dept_id = d.id " +
-            "order by e.update_time desc, e.id desc")
-    public List<Emp> list();
+//    @Select("SELECT e.* ,d.name deptName FROM emp e left join dept d on e.dept_id = d.id " +
+//            "order by e.update_time desc, e.id desc")
+    List<Emp> list(EmpQueryParam empQueryParam);
 }

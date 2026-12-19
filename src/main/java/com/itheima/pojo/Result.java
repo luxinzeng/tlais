@@ -1,8 +1,6 @@
-package com.ieheima.pojo;
+package com.itheima.pojo;
 
 import lombok.Data;
-
-import java.io.Serializable;
 
 /**
  * 后端统一返回结果

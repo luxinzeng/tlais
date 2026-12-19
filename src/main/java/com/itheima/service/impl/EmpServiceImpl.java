@@ -1,14 +1,16 @@
-package com.ieheima.service.impl;
+package com.itheima.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
-import com.ieheima.mapper.EmpMapper;
-import com.ieheima.pojo.Emp;
-import com.ieheima.pojo.PageResult;
-import com.ieheima.service.EmpService;
+import com.itheima.mapper.EmpMapper;
+import com.itheima.pojo.Emp;
+import com.itheima.pojo.EmpQueryParam;
+import com.itheima.pojo.PageResult;
+import com.itheima.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -45,18 +47,20 @@ public class EmpServiceImpl implements EmpService {
 //    }
 
     /**
-     * 基于pagehelper分页查询
-     *
-     * @param page     页码
-     * @param pageSize 页面规模
+     * 分页查询
+     * @param empQueryParam 为分页查询员工数据实体类
      * @return
      */
     @Override
-    public PageResult<Emp> page(Integer page, Integer pageSize) {
+    public PageResult<Emp> page(EmpQueryParam empQueryParam) {
         //设置分页参数
-        PageHelper.startPage(page,pageSize);
+        //startPage(2, 10) 把「第 2 页，每页 10 条」放进 ThreadLocal。
+        // 可以先把 ThreadLocal 理解为当前线程可以读写的一处存储。
+        PageHelper.startPage(empQueryParam.getPage(),empQueryParam.getPageSize());
         //执行查询
-        List<Emp> empList = empMapper.list();
+        //紧接着调用 empMapper.list(...)。MyBatis 准备执行 SQL 时，
+        // 你项目里注册的 PageInterceptor 在同一个线程上读到分页参数。
+        List<Emp> empList = empMapper.list(empQueryParam);
 
         //解析结果并封装
         Page<Emp> p = (Page<Emp>) empList;

@@ -1,13 +1,16 @@
-package com.ieheima.controller;
+package com.itheima.controller;
 
-import com.ieheima.pojo.Emp;
-import com.ieheima.pojo.PageResult;
-import com.ieheima.pojo.Result;
-import com.ieheima.service.EmpService;
+import com.itheima.pojo.Emp;
+import com.itheima.pojo.EmpQueryParam;
+import com.itheima.pojo.PageResult;
+import com.itheima.pojo.Result;
+import com.itheima.service.EmpService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 
@@ -26,10 +29,9 @@ public class EmpController {
     * 分页查询
     * */
     @GetMapping()
-    public Result page(@RequestParam(defaultValue = "1") Integer page,
-                       @RequestParam(defaultValue = "10") Integer pageSize){
-        log.info("分页查询：{},{}",page,pageSize);
-        PageResult<Emp> pageResult = empService.page(page,pageSize);
+    public Result page(EmpQueryParam empQueryParam){
+        log.info("分页查询员工数据:{}", empQueryParam);
+        PageResult<Emp> pageResult = empService.page(empQueryParam);
         return Result.success(pageResult);
     }
 

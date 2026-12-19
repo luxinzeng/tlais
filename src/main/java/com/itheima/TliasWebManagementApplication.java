@@ -1,4 +1,4 @@
-package com.ieheima;
+package com.itheima;
 
 import com.github.pagehelper.PageInterceptor;
 import org.springframework.boot.SpringApplication;

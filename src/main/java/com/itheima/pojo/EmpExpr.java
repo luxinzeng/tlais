@@ -1,4 +1,4 @@
-package com.ieheima.pojo;
+package com.itheima.pojo;
 
 import lombok.Data;
 
