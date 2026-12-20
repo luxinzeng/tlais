@@ -15,3 +15,8 @@ mybatis:
 #    驼峰命名法
     map-underscore-to-camel-case: true
 
+#事务管理级别
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+

@@ -11,6 +11,7 @@ import com.itheima.pojo.PageResult;
 import com.itheima.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDate;
@@ -59,6 +60,7 @@ public class EmpServiceImpl implements EmpService {
      *
      * @param emp 员工实体类
      */
+    @Transactional//事务管理
     @Override
     public void insertEmp(Emp emp) {
         //在员工数据库添加数据
