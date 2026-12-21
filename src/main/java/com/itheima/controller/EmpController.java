@@ -59,9 +59,8 @@ public class EmpController {
     @GetMapping("/{id}")
     public Result getInfo(@PathVariable Integer id){
         log.info("查询单条员工数据:{}", id);
-        //Emp emp = empService.getById(id);
-        //补充
-        return Result.success();
+        Emp emp = empService.getById(id);
+        return Result.success(emp);
     }
 
     @PutMapping()

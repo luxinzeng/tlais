@@ -28,4 +28,6 @@ public interface DeptMapper {
 
     @Update("update dept set name = #{name},update_time = #{updateTime} where id = #{id}")
     void updateById(Dept dept);
+
+//    String getByDeptId(Integer deptId);
 }

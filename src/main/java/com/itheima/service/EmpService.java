@@ -29,4 +29,11 @@ public interface EmpService {
      * @param ids 删除员工ids
      */
     void deleteByEmpIds(List<Integer> ids);
+
+    /**
+     * 查询单条员工数据
+     * @param id 员工ID
+     * @return 员工实体类
+     */
+    Emp getById(Integer id);
 }

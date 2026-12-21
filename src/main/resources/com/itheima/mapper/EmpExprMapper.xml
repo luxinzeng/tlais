@@ -15,4 +15,7 @@
             #{empId}
         </foreach>
     </delete>
+<!--    <select id="getByExprId" resultType="com.itheima.pojo.EmpExpr">-->
+<!--        select * from tlias.emp_expr where id = #{getByExprId}-->
+<!--    </select>-->
 </mapper>

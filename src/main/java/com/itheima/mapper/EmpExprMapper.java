@@ -1,6 +1,7 @@
 package com.itheima.mapper;
 
 import com.itheima.pojo.Emp;
+import com.itheima.pojo.EmpExpr;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
@@ -13,4 +14,6 @@ public interface EmpExprMapper {
     void insertExprBatch(Emp emp);
 
     void deleteByEmpIds(List<Integer> ids);
+
+//    List<EmpExpr> getByExprId(Integer id);
 }

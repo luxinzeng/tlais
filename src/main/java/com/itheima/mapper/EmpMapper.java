@@ -41,4 +41,6 @@ public interface EmpMapper {
 
 
     void deleteByEmpIds(List<Integer> ids);
+
+    Emp getById(Integer id);
 }

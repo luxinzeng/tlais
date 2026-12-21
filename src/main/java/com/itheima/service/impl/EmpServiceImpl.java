@@ -2,6 +2,7 @@ package com.itheima.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.itheima.mapper.DeptMapper;
 import com.itheima.mapper.EmpExprMapper;
 import com.itheima.mapper.EmpMapper;
 import com.itheima.pojo.Emp;
@@ -26,6 +27,9 @@ public class EmpServiceImpl implements EmpService {
 
     @Autowired
     EmpExprMapper empExprMapper;
+
+    @Autowired
+    DeptMapper deptMapper;
     /*
     * 查询员工列表
     * */
@@ -113,5 +117,24 @@ public class EmpServiceImpl implements EmpService {
         empMapper.deleteByEmpIds(ids);
         //根据员工id，删除员工经历表数据
         empExprMapper.deleteByEmpIds(ids);
+    }
+
+    /**
+     * 查询单条员工数据
+     *
+     * @param id 员工ID
+     * @return 员工实体类
+     */
+    @Override
+    public Emp getById(Integer id) {
+        //根据id去查Emp数据库中员工数据
+        Emp emp = empMapper.getById(id);
+        //根据员工数据中的dept_id,查询部门数据库数据
+//        String dept = deptMapper.getByDeptId(emp.getDeptId());
+//        emp.setDeptName(dept);
+        //根据员工id去查询emp_expr表中的数据
+//        List<EmpExpr> empExprs = empExprMapper.getByExprId(id);
+//        emp.setExprList(empExprs);
+        return emp;
     }
 }
