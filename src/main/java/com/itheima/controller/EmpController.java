@@ -65,8 +65,8 @@ public class EmpController {
 
     @PutMapping()
     public Result updateEmp(@RequestBody Emp emp){
-        log.info("插入员工数据:{}");
-        //empService.updateById(emp);
+        log.info("修改员工数据:{}",emp);
+        empService.updateById(emp);
         return Result.success();
     }
 

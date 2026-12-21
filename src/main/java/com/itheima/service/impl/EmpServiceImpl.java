@@ -17,6 +17,7 @@ import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -79,7 +80,7 @@ public class EmpServiceImpl implements EmpService {
             empExpr.forEach(empExpr1 -> {
                 empExpr1.setEmpId(emp.getId());
             });
-            empExprMapper.insertExprBatch(emp);
+            empExprMapper.insertExprBatch(empExpr);
         }
     }
 
@@ -136,5 +137,28 @@ public class EmpServiceImpl implements EmpService {
 //        List<EmpExpr> empExprs = empExprMapper.getByExprId(id);
 //        emp.setExprList(empExprs);
         return emp;
+    }
+
+    /**
+     * 修改员工数据
+     *
+     * @param emp 员工实体类
+     */
+    @Override
+    @Transactional
+    public void updateById(Emp emp) {
+        //修改员工数据库数据
+        emp.setUpdateTime(LocalDateTime.now());
+        empMapper.updateById(emp);
+        //修改员工经历表数据
+        //先根据员工id删除原来的工作经历
+        empExprMapper.deleteByEmpIds(Arrays.asList(emp.getId()));
+        //再添加这个员工新的工作经历
+        List<EmpExpr> empExprs = emp.getExprList();
+        if(!CollectionUtils.isEmpty(empExprs)){
+            empExprs.forEach(empExpr -> empExpr.setEmpId(emp.getId()));
+            empExprMapper.insertExprBatch(empExprs);
+        }
+
     }
 }

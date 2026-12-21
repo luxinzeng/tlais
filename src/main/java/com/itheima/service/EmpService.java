@@ -36,4 +36,10 @@ public interface EmpService {
      * @return 员工实体类
      */
     Emp getById(Integer id);
+
+    /**
+     * 修改员工数据
+     * @param emp 员工实体类
+     */
+    void updateById(Emp emp);
 }

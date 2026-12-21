@@ -7,6 +7,16 @@
         insert into tlias.emp(username, name, gender, phone, job, salary, image, entry_date, dept_id, create_time, update_time)
         values(#{username},#{name},#{gender},#{phone},#{job},#{salary},#{image},#{entryDate},#{deptId},#{createTime},#{updateTime})
     </insert>
+    <update id="updateById">
+        update emp set username = #{username},
+        <if test="password != null">
+            password = #{password},
+        </if>
+                       name=#{name},
+                       gender=#{gender},phone=#{phone},job=#{job},salary=#{salary},
+                       image=#{image},entry_date=#{entryDate},update_time=#{updateTime}
+        where id = #{id}
+    </update>
     <delete id="deleteByEmpIds">
         delete from emp where id IN
         <foreach collection="ids" item ="id" open="(" close=")" separator=",">
