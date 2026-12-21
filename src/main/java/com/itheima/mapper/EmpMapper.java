@@ -40,4 +40,5 @@ public interface EmpMapper {
     void insertEmp(Emp emp);
 
 
+    void deleteByEmpIds(List<Integer> ids);
 }

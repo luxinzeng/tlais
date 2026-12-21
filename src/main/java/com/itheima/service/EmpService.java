@@ -5,6 +5,7 @@ import com.itheima.pojo.EmpQueryParam;
 import com.itheima.pojo.PageResult;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public interface EmpService {
 
@@ -22,4 +23,10 @@ public interface EmpService {
      * @param emp 员工实体类
      */
     void insertEmp(Emp emp);
+
+    /**
+     * 删除多个员工
+     * @param ids 删除员工ids
+     */
+    void deleteByEmpIds(List<Integer> ids);
 }

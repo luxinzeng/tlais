@@ -7,8 +7,13 @@
         insert into tlias.emp(username, name, gender, phone, job, salary, image, entry_date, dept_id, create_time, update_time)
         values(#{username},#{name},#{gender},#{phone},#{job},#{salary},#{image},#{entryDate},#{deptId},#{createTime},#{updateTime})
     </insert>
-
-
+    <delete id="deleteByEmpIds">
+        delete from emp where id IN
+        <foreach collection="ids" item ="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+<!--    delete from emp where id in (1,2,3);-->
 
     <select id="list" resultType="com.itheima.pojo.Emp">
         select e.*, d.name as deptName

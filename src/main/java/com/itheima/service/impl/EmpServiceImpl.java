@@ -98,7 +98,20 @@ public class EmpServiceImpl implements EmpService {
         //解析结果并封装
         Page<Emp> p = (Page<Emp>) empList;
         return new PageResult<>(p.getTotal(),empList);
+    }
 
-
+    /**
+     * 删除多个员工
+     *
+     * @param ids 删除员工ids
+     */
+    //运行时异常回滚
+    @Transactional(rollbackFor ={Exception.class})
+    @Override
+    public void deleteByEmpIds(List<Integer> ids) {
+        //根据员工id，删除表中员工数据
+        empMapper.deleteByEmpIds(ids);
+        //根据员工id，删除员工经历表数据
+        empExprMapper.deleteByEmpIds(ids);
     }
 }
