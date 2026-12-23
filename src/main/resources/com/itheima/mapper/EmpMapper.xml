@@ -8,14 +8,21 @@
         values(#{username},#{name},#{gender},#{phone},#{job},#{salary},#{image},#{entryDate},#{deptId},#{createTime},#{updateTime})
     </insert>
     <update id="updateById">
-        update emp set username = #{username},
-        <if test="password != null">
-            password = #{password},
-        </if>
-                       name=#{name},
-                       gender=#{gender},phone=#{phone},job=#{job},salary=#{salary},
-                       image=#{image},entry_date=#{entryDate},update_time=#{updateTime}
+        update emp
+        <set>
+        <if test="username != null and username !=''">username = #{username},</if>
+        <if test="password != null">password = #{password},</if>
+        <if test="name != null and name !=''">name=#{name},</if>
+        <if test="gender != null">gender=#{gender},</if>
+        <if test="phone != null and phone !=''">phone=#{phone},</if>
+        <if test="job != null ">job=#{job},</if>
+        <if test="salary != null">salary=#{salary},</if>
+        <if test="image != null and image !=''">image=#{image},</if>
+        <if test="username != null and username !=''">username = #{username},</if>
+        <if test="entryDate != null">entry_date=#{entryDate},</if>
+        <if test="updateTime != null">update_time=#{updateTime}</if>
         where id = #{id}
+        </set>
     </update>
     <delete id="deleteByEmpIds">
         delete from emp where id IN
@@ -75,7 +82,18 @@
             left join tlias.dept d on e.dept_id = d.id
             where e.id = #{id};
     </select>
-<!--    select * from emp e left join tlias.emp_expr ee on e.id = ee.emp_id-->
+    <select id="countEmpJobData" resultType="java.util.Map">
+        select
+            (case job when 1 then '班主任'
+                     when 2 then '讲师'
+                     when 3 then '学工主管'
+                     when 4 then '教研主管'
+                     when 5 then '咨询师'
+                     else '其他' end) pos,
+             count(*) num
+        from emp group by job;
+    </select>
+    <!--    select * from emp e left join tlias.emp_expr ee on e.id = ee.emp_id-->
 <!--    left join tlias.dept d on e.dept_id = d.id-->
 <!--    where e.id = 37;-->
 </mapper>

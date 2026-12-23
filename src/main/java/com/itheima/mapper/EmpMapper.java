@@ -7,6 +7,7 @@ import org.apache.ibatis.annotations.Param;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 /*
 * 员工信息
@@ -45,4 +46,9 @@ public interface EmpMapper {
     Emp getById(Integer id);
 
     void updateById(Emp emp);
+
+    /**
+     * 统计员工职位以及人数
+     */
+    List<Map<String,Object>> countEmpJobData();
 }
