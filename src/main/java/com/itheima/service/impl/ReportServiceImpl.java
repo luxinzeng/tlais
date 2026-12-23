@@ -38,4 +38,14 @@ public class ReportServiceImpl implements ReportService {
 //        empJobData.setDataList(empCount);
         return new EmpJobData(jobList,dataList);
     }
+
+    /**
+     * 统计员工性别数量
+     *
+     * @return
+     */
+    @Override
+    public List<Map<String, Object>> getGenderData() {
+        return empMapper.countEmpGenderData();
+    }
 }

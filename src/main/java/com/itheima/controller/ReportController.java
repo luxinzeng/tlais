@@ -9,6 +9,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+import java.util.Map;
+
 /**
  * 图形化报表
  */
@@ -28,6 +31,16 @@ public class ReportController {
         log.info("查询员工职位与员工数量");
         EmpJobData empJobData = reportService.getJobAndCount();
         return Result.success(empJobData);
+    }
+
+    /**
+     * 查询员工性别统计
+     */
+    @GetMapping("/empGenderData")
+    public Result getGenderData(){
+        log.info("统计员工性别");
+        List<Map<String, Object>> genderList = reportService.getGenderData();
+        return Result.success(genderList);
     }
 
 }
