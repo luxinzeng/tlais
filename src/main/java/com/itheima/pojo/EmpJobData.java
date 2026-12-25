@@ -10,6 +10,6 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class EmpJobData {
-    private List jobList;//职位列表
-    private List dataList;//人数列表
+    private String job;//职位
+    private Integer data;//人数列表
 }

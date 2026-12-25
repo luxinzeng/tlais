@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -26,11 +28,27 @@ public class ReportController {
     /**
      * 查询员工职位与人数数量
      */
+//    @GetMapping("/empJobData")
+//    public Result getJobAndCount(){
+//        log.info("查询员工职位与员工数量");
+//        EmpJobData empJobData = reportService.getJobAndCount();
+//        return Result.success(empJobData);
+//    }
+
+    /**
+     * 新查询员工职位与人数数量
+     */
     @GetMapping("/empJobData")
     public Result getJobAndCount(){
         log.info("查询员工职位与员工数量");
-        EmpJobData empJobData = reportService.getJobAndCount();
-        return Result.success(empJobData);
+        List<EmpJobData> list = reportService.newGetJobAndCount();
+        List<String> jobList = list.stream().map(e -> e.getJob()).toList();
+        List<Integer> countList = list.stream().map(e -> e.getData()).toList();
+
+        Map<String,Object> data = new HashMap<>();
+        data.put("jobList", jobList);
+        data.put("dataList", countList);
+        return Result.success(data);
     }
 
     /**

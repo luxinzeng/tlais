@@ -1,6 +1,7 @@
 package com.itheima.mapper;
 
 import com.itheima.pojo.Emp;
+import com.itheima.pojo.EmpJobData;
 import com.itheima.pojo.EmpQueryParam;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -51,6 +52,12 @@ public interface EmpMapper {
      * 统计员工职位以及人数
      */
     List<Map<String,Object>> countEmpJobData();
+
+    /**
+     *优化查询方式，使用更加受欢迎的方式实现
+     * @return
+     */
+    List<EmpJobData> seleteJobData();
 
     List<Map<String, Object>> countEmpGenderData();
 }

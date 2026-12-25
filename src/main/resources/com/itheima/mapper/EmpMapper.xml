@@ -98,6 +98,18 @@
              ,count(*) value
         from emp group by gender;
     </select>
+
+<!--    查询员工职位与数量方法的优化-->
+    <select id="seleteJobData" resultType="com.itheima.pojo.EmpJobData">
+        select (case job when 1 then '班主任'
+                         when 2 then '讲师'
+                         when 3 then '学工主管'
+                         when 4 then '教研主管'
+                         when 5 then '咨询师'
+                         else '其他' end) job,
+               count(*) data
+        from emp group by job
+    </select>
     <!--    select * from emp e left join tlias.emp_expr ee on e.id = ee.emp_id-->
 <!--    left join tlias.dept d on e.dept_id = d.id-->
 <!--    where e.id = 37;-->
