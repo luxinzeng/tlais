@@ -2,6 +2,7 @@ package com.itheima.service;
 
 import com.itheima.pojo.Emp;
 import com.itheima.pojo.EmpQueryParam;
+import com.itheima.pojo.LoginInfo;
 import com.itheima.pojo.PageResult;
 
 import java.time.LocalDate;
@@ -42,4 +43,11 @@ public interface EmpService {
      * @param emp 员工实体类
      */
     void updateById(Emp emp);
+
+    /**
+     * 查询登录信息
+     * @param emp
+     * @return
+     */
+    LoginInfo log(Emp emp);
 }

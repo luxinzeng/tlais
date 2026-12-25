@@ -5,11 +5,9 @@ import com.github.pagehelper.PageHelper;
 import com.itheima.mapper.DeptMapper;
 import com.itheima.mapper.EmpExprMapper;
 import com.itheima.mapper.EmpMapper;
-import com.itheima.pojo.Emp;
-import com.itheima.pojo.EmpExpr;
-import com.itheima.pojo.EmpQueryParam;
-import com.itheima.pojo.PageResult;
+import com.itheima.pojo.*;
 import com.itheima.service.EmpService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,7 +18,7 @@ import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-
+@Slf4j
 @Service
 public class EmpServiceImpl implements EmpService {
     @Autowired
@@ -160,5 +158,24 @@ public class EmpServiceImpl implements EmpService {
             empExprMapper.insertExprBatch(empExprs);
         }
 
+    }
+
+    /**
+     * 查询登录信息
+     *
+     * @param emp
+     * @return
+     */
+    @Override
+    public LoginInfo log(Emp emp) {
+        //根据用户名和用户密码查询数据库，并返回
+        Emp e = empMapper.selectByUsernameAndPassword(emp);
+        //如果存在，组装用户信息
+        if(e != null){
+            log.info("登录成功，员工信息：{}",e);
+            return new LoginInfo(e.getId(),e.getUsername(),e.getName(),"");
+        }
+        //不存在则返回null
+        return null;
     }
 }

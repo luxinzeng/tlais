@@ -5,6 +5,7 @@ import com.itheima.pojo.EmpJobData;
 import com.itheima.pojo.EmpQueryParam;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -60,4 +61,12 @@ public interface EmpMapper {
     List<EmpJobData> seleteJobData();
 
     List<Map<String, Object>> countEmpGenderData();
+
+    /**
+     * 根据用户名和密码查询用工信息
+     * @param emp
+     * @return
+     */
+    @Select("select id,username,name from emp where username = #{username} and password = #{password}")
+    Emp selectByUsernameAndPassword(Emp emp);
 }
